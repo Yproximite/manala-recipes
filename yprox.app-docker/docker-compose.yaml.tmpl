@@ -11,6 +11,7 @@
 {{- $has_elastic := .Vars.system.elasticsearch.version -}}
 {{- $has_s3 := .Vars.system.s3.version -}}
 {{- $has_gotenberg := .Vars.system.gotenberg.version -}}
+{{- $has_mercure := .Vars.system.mercure.version -}}
 
 {{- if or ($has_postgresql) ($has_mariadb) ($has_mysql) ($has_redis) ($has_mongo) ($has_elastic) }}
 
@@ -253,5 +254,22 @@ services:
   gotenberg:
     image: 'gotenberg/gotenberg:{{ $gotenberg.version }}'
     ports: [3000]
+
+{{- end }}
+
+{{- if $has_mercure }}
+{{- $mercure := .Vars.system.mercure }}
+
+  mercure:
+    image: 'dunglas/mercure:{{ $mercure.version }}'
+    ports: [80]
+    environment:
+      SERVER_NAME: ':80'
+      MERCURE_PUBLISHER_JWT_KEY: '!ChangeThisMercureHubJWTSecretKey!'
+      MERCURE_SUBSCRIBER_JWT_KEY: '!ChangeThisMercureHubJWTSecretKey!'
+      MERCURE_EXTRA_DIRECTIVES: |
+        cors_origins *
+        playground
+        subscriptions
 
 {{- end }}

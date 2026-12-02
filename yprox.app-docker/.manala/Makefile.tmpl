@@ -7,6 +7,7 @@
 {{- $has_elastic := .Vars.system.elasticsearch.version -}}
 {{- $has_s3 := .Vars.system.s3.version -}}
 {{- $has_gotenberg := .Vars.system.gotenberg.version -}}
+{{- $has_mercure := .Vars.system.mercure.version -}}
 
 # Relative root dir ("."|".."|"../.."|…)
 _ROOT_DIR := $(patsubst ./%,%,$(patsubst %/.manala/Makefile,%,./$(filter %.manala/Makefile,$(MAKEFILE_LIST))))
@@ -74,6 +75,7 @@ _up:
 	{{- if $has_elastic }} elasticsearch{{ end }}
 	{{- if $has_s3 }} s3{{ end }}
 	{{- if $has_gotenberg }} gotenberg{{ end }}
+	{{- if $has_mercure }} mercure{{ end }}
 
 	{{ if or ($has_postgresql) ($has_mariadb) ($has_mysql) -}}
 	@$(call message_warning, Waiting for the database to be ready...)
@@ -137,6 +139,14 @@ run-mailpit:
 	$(dc) up --detach mailpit
 	@echo
 	@$(call message_success, You can now open http://`$(dc) port mailpit 8025` to access Mailpit)
+	@echo{{- end }}
+
+{{ if $has_mercure -}}
+HELP += $(call help,run-mercure, Start the Mercure hub debug interface)
+run-mercure:
+	$(dc) up --detach mercure
+	@echo
+	@$(call message_success, You can now open http://localhost:`$(dc) port mercure 80 | sed 's/.*://'`/.well-known/mercure/debug/ to access the Mercure debug interface)
 	@echo{{- end }}
 
 {{ if $has_s3 -}}

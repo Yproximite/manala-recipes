@@ -347,6 +347,18 @@ the `tcp://` scheme, so build the HTTP DSN yourself:
 GOTENBERG_DSN=http://${GOTENBERG_HOST:-127.0.0.1}:${GOTENBERG_PORT:-3000}
 ```
 
+#### Mercure
+
+Set `system.mercure.version` to an image tag of the [Mercure hub](https://mercure.rocks)
+(`dunglas/mercure`, protocol 1.0, e.g. `v1.1.6`) to start a real-time hub with `make up`. The
+Symfony CLI exposes it as `MERCURE_URL` / `MERCURE_PUBLIC_URL`. The hub accepts tokens signed with
+the development secret `!ChangeThisMercureHubJWTSecretKey!` (issuer `https://localhost`) from any
+origin, and serves a debug UI: it is meant for local development only.
+
+Run `make run-mercure` to get the URL of the hub's debug UI: subscribe to `*` with the prefilled
+token to watch every update, private ones included, publish by hand, and list the active
+subscriptions.
+
 #### Admin UI for Mongo
 
 You can use `Compass` a GUI for MongoDB, install it from here : [Compass](https://www.mongodb.com/try/download/compass).
