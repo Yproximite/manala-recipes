@@ -82,4 +82,9 @@ system:
         version: {{ .gotenberg.version | toYaml }}
     {{- end }}
 
+    {{- if .mercure.version }}
+    mercure:
+        version: {{ .mercure.version | toYaml }}
+    {{- end }}
+
 {{- end }}

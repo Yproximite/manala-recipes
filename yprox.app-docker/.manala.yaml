@@ -69,3 +69,7 @@ system:
         # @option {"label": "Gotenberg image tag"}
         # @schema {"enum": [null, 8, "8", "8-chromium"]}
         version: ~
+    mercure:
+        # @option {"label": "Mercure hub image tag (dunglas/mercure, 1.x)"}
+        # @schema {"type": ["string", "null"]}
+        version: ~
